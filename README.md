@@ -115,8 +115,9 @@ app/build/outputs/apk/debug/app-debug.apk
 گردش‌کار GitHub Actions در
 [.github/workflows/android.yml](.github/workflows/android.yml) با push،
 Pull Request یا اجرای دستی اجرا می‌شود و Artifact با نام
-`Ducki-debug-apk` را تولید می‌کند. تست Instrumentation روی شبیه‌ساز نیز
-به‌صورت جداگانه و غیرمسدودکننده اجرا می‌شود.
+`Ducki-debug-apk` را تولید می‌کند. تست Instrumentation روی شبیه‌ساز به‌صورت
+دستی (workflow_dispatch) و غیرمسدودکننده اجرا می‌شود؛ چون بوت شبیه‌ساز در
+محیط CI ناپایدار است.
 
 ## 🧪 تست پیش از انتشار
 

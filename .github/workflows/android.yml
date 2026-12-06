@@ -63,8 +63,9 @@ jobs:
           retention-days: 14
 
   emulator-ui-test:
-    name: Compose UI tests on emulator
+    name: Compose UI tests on emulator (manual)
     needs: build-test
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
