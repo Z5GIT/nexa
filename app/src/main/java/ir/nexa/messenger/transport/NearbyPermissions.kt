@@ -16,6 +16,7 @@ object NearbyPermissions {
         } else {
             // Legacy Bluetooth discovery needs location permission on Android 11 and older.
             permissions += Manifest.permission.ACCESS_FINE_LOCATION
+            permissions += Manifest.permission.ACCESS_COARSE_LOCATION
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -23,6 +24,7 @@ object NearbyPermissions {
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Wi-Fi Direct discovery on Android 12 also needs fine location.
             permissions += Manifest.permission.ACCESS_FINE_LOCATION
+            permissions += Manifest.permission.ACCESS_COARSE_LOCATION
         }
         return permissions.distinct().toTypedArray()
     }
