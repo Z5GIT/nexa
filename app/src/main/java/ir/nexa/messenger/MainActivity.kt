@@ -825,7 +825,7 @@ private fun DevicesPage(
 
     Column(Modifier.fillMaxSize()) {
         PageHeader(title = "دستگاه‌ها", actionIcon = Icons.Filled.Info, actionDescription = "اطلاعات", onAction = {
-            status = "NEXA از Bluetooth Classic و Wi‑Fi Direct استفاده می‌کند. اینترنت و سرور مرکزی لازم نیست؛ برای Wi‑Fi Direct از سوکت محلی استفاده می‌شود."
+            status = "داکی از Bluetooth Classic و Wi‑Fi Direct استفاده می‌کند. اینترنت و سرور مرکزی لازم نیست؛ برای Wi‑Fi Direct از سوکت محلی استفاده می‌شود."
         })
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
@@ -1047,11 +1047,11 @@ private fun SettingsPage() {
         SettingsActionRow(Icons.Filled.Storage, "داده‌ها و ذخیره‌سازی", "مدیریت فایل‌ها و فضای مصرفی") {
             selectedSetting = "داده‌ها و ذخیره‌سازی" to "پیام‌های متنی در Room ذخیره می‌شوند و متن آن‌ها پیش از ذخیره با کلید Android Keystore رمزنگاری می‌شود. بازیابی تاریخچه در رابط هنوز تکمیل نشده است."
         }
-        SettingsActionRow(Icons.Filled.Shield, "درباره NEXA", "نسخه ۰٫۳ · هسته ارتباط محلی") {
-            selectedSetting = "درباره NEXA" to "NEXA یک پیام‌رسان محلی و بدون نیاز به سرور مرکزی است. ارسال متن از Bluetooth Classic و Wi‑Fi Direct در نسخه توسعه‌ای پیاده‌سازی شده است."
+        SettingsActionRow(Icons.Filled.Shield, "درباره داکی", "نسخه ۱٫۱ · هسته ارتباط محلی") {
+            selectedSetting = "درباره داکی" to "داکی یک پیام‌رسان محلی و بدون نیاز به سرور مرکزی است. ارسال متن از Bluetooth Classic و Wi‑Fi Direct در نسخه توسعه‌ای پیاده‌سازی شده است."
         }
         Spacer(Modifier.height(12.dp))
-        Text("NEXA · پیام‌رسان محلی", color = NexaMuted, fontSize = 12.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Text("داکی · پیام‌رسان محلی", color = NexaMuted, fontSize = 12.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
     selectedSetting?.let { (title, message) ->
         AlertDialog(

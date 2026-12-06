@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NEXA"
+rootProject.name = "Ducki-Messenger"
 include(":app")
