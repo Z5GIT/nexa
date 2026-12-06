@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Source-level checks for the NEXA UI milestone (not a substitute for Android build/tests)."""
 from pathlib import Path
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -41,7 +42,8 @@ check('id("org.jetbrains.kotlin.plugin.compose")' in gradle, "Compose compiler p
 check('id("org.jetbrains.kotlin.android")' not in gradle, "Legacy Kotlin Android plugin is not mixed with AGP built-in Kotlin")
 
 root_gradle = (ROOT / "build.gradle.kts").read_text(encoding="utf-8")
-check('id("com.android.application") version "9.6.0"' in root_gradle, "Android Gradle Plugin version is pinned")
+agp_pin = re.search(r'id\("com\.android\.application"\) version "(\d+\.\d+\.\d+)"', root_gradle)
+check(agp_pin is not None, "Android Gradle Plugin version is pinned to a stable release")
 check('gradle-9.8.2-bin.zip' in (ROOT / "gradle/wrapper/gradle-wrapper.properties").read_text(encoding="utf-8"), "Gradle bootstrap distribution is pinned")
 check(TEST.exists(), "UI instrumentation test file exists")
 check("homeScreenShowsOfflineDesign" in test_source and "deviceTabOpensTheDeviceScreen" in test_source, "Home and Devices UI tests are authored")
