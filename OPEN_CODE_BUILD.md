@@ -20,7 +20,7 @@
 - Android SDK Platform 37
 - Android Build Tools 37.0.0
 - Gradle 9.8.2 (با SHA-256 pin شده در فایل launcher)
-- Android Gradle Plugin 9.6.0
+- Android Gradle Plugin 9.5.3
 - Kotlin built-in نسخهٔ پیش‌فرض سازگار AGP: 2.4.20
 - KSP 2.3.12
 - Compose BOM 2026.08.00 (نیازمند compileSdk 37، بدون الزام API 37.1)
