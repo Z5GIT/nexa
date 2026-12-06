@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -273,6 +272,9 @@ private fun NexaApp() {
                             },
                             onIncomingMessage = { text ->
                                 liveMessages.add(ChatMessage(text, "اکنون", false))
+                            },
+                            onOutgoingMessage = { text ->
+                                liveMessages.add(ChatMessage(text, "اکنون", true))
                             },
                             onSessionStatus = {
                                 liveConnectionStatus = it
@@ -596,6 +598,7 @@ private fun DevicesPage(
     scope: kotlinx.coroutines.CoroutineScope,
     onSessionReady: (SecurePeerSession, NearbyPeer) -> Unit,
     onIncomingMessage: (String) -> Unit,
+    onOutgoingMessage: (String) -> Unit,
     onSessionStatus: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -625,6 +628,7 @@ private fun DevicesPage(
     var pairingAttemptId by remember { mutableStateOf("") }
     var pendingPermissionFlow by remember { mutableStateOf("discovery") }
     val deliverIncomingMessage = onIncomingMessage
+    val deliverOutgoingMessage = onOutgoingMessage
     val deliverSessionStatus = onSessionStatus
 
     fun reportStatus(message: String) {
@@ -703,7 +707,7 @@ private fun DevicesPage(
                 override fun onOutgoingMessage(text: String, createdAtEpochMs: Long) {
                     scope.launch {
                         if (pairingAttemptId == attemptId) {
-                            liveMessages.add(ChatMessage(text, "اکنون", true))
+                            deliverOutgoingMessage(text)
                         }
                     }
                 }
